@@ -1,0 +1,43 @@
+# Version control
+.git
+.gitignore
+
+# Environment — never bake credentials into an image
+.env
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Frontend dependencies and build output
+frontend/node_modules
+frontend/dist
+
+# PHP dependencies — installed fresh inside container
+backend/vendor
+
+# Laravel generated / cache files
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*
+
+# Logs
+*.log
+
+# Editors
+.vscode
+.idea
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker orchestration files (not needed inside images)
+docker-compose.yml
+docker-compose.override.yml
