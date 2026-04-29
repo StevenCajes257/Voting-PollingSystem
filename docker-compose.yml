@@ -9,16 +9,16 @@ services:
       - ./backend:/var/www
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
     depends_on:
-      - app
+      - backend
     networks:
       - pollmaster_network
     restart: unless-stopped
 
-  app:
+  backend:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
-    container_name: pollmaster_app
+    container_name: pollmaster_backend
     working_dir: /var/www
     volumes:
       - ./backend:/var/www
@@ -63,7 +63,7 @@ services:
     volumes:
       - ./backend:/var/www
     depends_on:
-      - app
+      - backend
     networks:
       - pollmaster_network
     restart: unless-stopped
